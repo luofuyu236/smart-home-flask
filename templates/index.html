@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能家居控制系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 智能家居控制系统</h1>
+            <div class="time-display" id="currentTime"></div>
+        </header>
+        
+        <div class="dashboard">
+            <!-- 传感器面板 -->
+            <div class="panel sensors-panel">
+                <h2>📊 环境监测</h2>
+                <div class="sensor-grid">
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🌡️</div>
+                        <div class="sensor-value" id="temperature">25.5°C</div>
+                        <div class="sensor-label">温度</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">💧</div>
+                        <div class="sensor-value" id="humidity">60%</div>
+                        <div class="sensor-label">湿度</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">☀️</div>
+                        <div class="sensor-value" id="light_intensity">500 lux</div>
+                        <div class="sensor-label">光照</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">👁️</div>
+                        <div class="sensor-value" id="motion_detected">未检测</div>
+                        <div class="sensor-label">人体感应</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 设备控制面板 -->
+            <div class="panel devices-panel">
+                <h2>🎛️ 设备控制</h2>
+                <div class="device-grid" id="deviceGrid">
+                    <!-- 设备卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 场景控制面板 -->
+            <div class="panel scenes-panel">
+                <h2>🎬 智能场景</h2>
+                <div class="scene-grid">
+                    <button class="scene-btn" onclick="activateScene('home')">
+                        <span class="scene-icon">🏠</span>
+                        <span>回家模式</span>
+                    </button>
+                    <button class="scene-btn" onclick="activateScene('away')">
+                        <span class="scene-icon">🚶</span>
+                        <span>离家模式</span>
+                    </button>
+                    <button class="scene-btn" onclick="activateScene('sleep')">
+                        <span class="scene-icon">😴</span>
+                        <span>睡眠模式</span>
+                    </button>
+                    <button class="scene-btn" onclick="activateScene('movie')">
+                        <span class="scene-icon">🎬</span>
+                        <span>影院模式</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 能耗统计面板 -->
+            <div class="panel energy-panel">
+                <h2>⚡ 能耗统计</h2>
+                <div class="energy-data">
+                    <div class="energy-item">
+                        <span class="energy-label">今日用电</span>
+                        <span class="energy-value" id="todayEnergy">12.5 kWh</span>
+                    </div>
+                    <div class="energy-item">
+                        <span class="energy-label">本月用电</span>
+                        <span class="energy-value" id="monthEnergy">150.8 kWh</span>
+                    </div>
+                </div>
+                <button class="history-btn" onclick="showNotification('历史数据功能开发中...')">
+                    📈 查看历史数据
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 设备详情弹窗 -->
+    <div class="modal" id="deviceModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">设备详情</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    
+    <!-- 通知提示 -->
+    <div class="notification" id="notification"></div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
